@@ -55,6 +55,17 @@ class MemoryService {
         session.lastUpdated = new Date();
     }
 
+    /**
+     * Clears conversational history but retains critical session state like activePatient.
+     */
+    clearHistory(sessionId) {
+        if (this.stm.has(sessionId)) {
+            const session = this.stm.get(sessionId);
+            session.history = [];
+            console.log(`[Memory] Cleared history for session ${sessionId}. Active Patient: ${session.activePatient}`);
+        }
+    }
+
     // --- Long-Term Memory (LTM) ---
 
     /**

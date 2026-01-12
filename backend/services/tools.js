@@ -4,8 +4,10 @@
  */
 import { generateResponse, generateSimplifiedDischarge } from './geminiClient.js';
 import { extractTextFromPdf, extractTextFromImage } from './extractionService.js';
+import clearHistoryTool from './tools/ClearHistoryTool.js';
 
 export const tools = {
+    clearHistory: clearHistoryTool,
     /**
      * Standard Chat Tool
      */

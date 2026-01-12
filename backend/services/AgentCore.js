@@ -99,7 +99,7 @@ class AgentCore {
 
             try {
                 // 3.1 BUDGETING & CONTEXT
-                const systemPrompt = "You are a helpful healthcare assistant.";
+                const systemPrompt = "You are a helpful healthcare assistant. Format your responses using Markdown. Use bold headers, bullet points, and concise lists. Avoid long, unstructured paragraphs.";
                 const historyText = history.map(h => `${h.role}: ${h.content}`).join('\n');
 
                 // Check Health
@@ -109,8 +109,40 @@ class AgentCore {
                 // Calculate budget for this specific step
                 const budget = PipelineUtils.calculateBudget(systemPrompt, historyText, 2500);
 
-                // --- STRICT SAFETY: Medical Query Guard ---
                 const session = memoryService.getOrCreateSession(sessionId);
+
+                // --- EARLY PATIENT DISCOVERY ---
+                // If the user pastes a report, we should extract the name immediately.
+                if (!session.activePatient && currentMessage.length > 50) {
+                    let discoveredName = null;
+                    if (currentMessage.toLowerCase().includes("patient name:")) {
+                        const match = currentMessage.match(/Patient Name:\s*([A-Za-z\s.]+)/i);
+                        if (match) discoveredName = match[1].trim();
+                    } else if (currentMessage.toLowerCase().includes("patient:")) {
+                        const match = currentMessage.match(/Patient:\s*([A-Za-z\s.]+)/i);
+                        if (match) discoveredName = match[1].trim();
+                    }
+
+                    if (discoveredName) {
+                        console.log(`[AgentCore] 🔍 Discovered Patient Name from text: ${discoveredName}`);
+                        session.activePatient = discoveredName;
+                        memoryService.updateStm(sessionId, { activePatient: discoveredName });
+
+                        // Treat as new ingest - Force Summary?
+                        // We will add an instruction prefix if it looks like a full report.
+                        if (currentMessage.length > 200) {
+                            currentMessage = `Action: Summarize this text.
+INSTRUCTION: Provide a structured summary with the following sections using Markdown headers:
+## Patient Details
+## Diagnosis
+## Medications
+## Plan
+Do not use block paragraphs.`;
+                        }
+                    }
+                }
+
+                // --- STRICT SAFETY: Medical Query Guard ---
                 const medicalKeywords = ['medication', 'dosage', 'diagnosis', 'treatment', 'pain', 'fever', 'symptom', 'doctor', 'hospital', 'patient', 'prescribed', 'taking', 'suffering'];
                 const isMedical = medicalKeywords.some(kw => currentMessage.toLowerCase().includes(kw));
 
@@ -273,7 +305,19 @@ class AgentCore {
                             console.error("[AgentCore] Indexing failed silently:", err.message)
                         );
 
-                        currentMessage = `Document Data: ${extractedText.substring(0, 500)}... Request: ${message}`;
+                        // --- AUTO SUMMARIZATION INSTRUCTION ---
+                        currentMessage = `Document Uploaded: ${file?.originalname || 'Discharge Report'}
+Content: ${extractedText.substring(0, 1500)}...
+INSTRUCTION: A new discharge report has been uploaded for ${patientName}.
+1. Extract the Patient Name, Age, Gender, and Admission/Discharge Dates.
+2. Provide a structured summary using **Markdown headers (##)** and **bullet points**.
+   - **## Patient Details**
+   - **## Diagnosis**
+   - **## Treatment & Procedures**
+   - **## Discharge Medications** (List them)
+   - **## Follow-up**
+3. Confirm that this patient is now the ACTIVE patient.
+4. Keep descriptions concise. Avoid large blocks of text.`;
                     } else if (lastResult.fullText) {
                         // Generic tool output handling (non-file)
                         currentMessage = `Document Data: ${lastResult.fullText.substring(0, 500)}... Request: ${message}`;
