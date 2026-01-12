@@ -1,0 +1,33 @@
+???? Starting Full Agent Multi-Tool Test...
+
+???? [AgentBrain] starting execution loop...
+[Memory] Retrieved 0 facts for query
+[AgentBrain] Analyzing intent...
+[AgentBrain] Designing strategy...
+[AgentBrain] Delegating execution to ToolRouter...
+
+???? [ToolRouter] Starting execution of 1 steps...
+
+[ToolRouter] Step 1: chat
+???? Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-1.5-flash
+???? [PART 0.0]: Diagnosis: Type 2 Diabetes. Medications: Metformin 500mg. Please simplify this and find medical citations.
+--------------------------------------------------
+???? Attempting generation with model: gemini-flash-latest
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-flash-latest
+???? [PART 0.0]: Diagnosis: Type 2 Diabetes. Medications: Metformin 500mg. Please simplify this and find medical citations.
+--------------------------------------------------
+[SafetyGate] Verifying output safety...
+???? [AgentBrain] Execution complete.
+
+
+??? TEST RESULT:
+-----------------------------------
+Intended Goal: understand
+Plan Executed: chat
+
+???? TOOL TRACE:
+- Step 1 (chat): success
+-----------------------------------

@@ -1,0 +1,44 @@
+???? Starting Complex Agent Flow Test...
+
+???? [AgentBrain] starting execution loop...
+[Memory] Retrieved 0 facts for query
+[AgentBrain] Analyzing intent...
+[AgentBrain] Designing strategy...
+[AgentBrain] Delegating execution to ToolRouter...
+
+???? [ToolRouter] Starting execution of 2 steps...
+
+[ToolRouter] Step 1: pdfParser
+[PDFParserTool] Extracting from discharge_diabetes.pdf
+Extracting text from PDF...
+
+[ToolRouter] Step 2: chat
+???? Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-1.5-flash
+???? [PART 0.0]: [Error: Could not extract text from PDF. PDF parsing failed: pdfParse is not a function]
+--------------------------------------------------
+???? Attempting generation with model: gemini-flash-latest
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-flash-latest
+???? [PART 0.0]: [Error: Could not extract text from PDF. PDF parsing failed: pdfParse is not a function]
+--------------------------------------------------
+[SafetyGate] Verifying output safety...
+[Memory] Remembering: "Processed discharge for unders..."
+[Memory] Adding persistent fact: "Processed discharge for unders..."
+???? [AgentBrain] Execution complete.
+
+
+??? COMPLEX TEST RESULT:
+-----------------------------------
+Intended Goal: understand
+Plan Executed: pdfParser -> chat
+Final Content Snippet: This is a common issue when automated systems (like a chatbot or a data processing script) try to handle a PDF file but fail due to a technical error in the parsing function.
+
+Since you are seeing thi
+
+???? TOOL TRACE:
+- Step 1 (pdfParser): success
+- Step 2 (chat): success
+
+-----------------------------------

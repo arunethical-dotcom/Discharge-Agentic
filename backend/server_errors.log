@@ -1,0 +1,75 @@
+
+[2026-01-08T09:37:08.887Z] ERROR: [GoogleGenerativeAI Error]: First content should be with role 'user', got model
+STACK: Error: [GoogleGenerativeAI Error]: First content should be with role 'user', got model
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:287:29
+    at withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:20)
+    at generateResponse (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:181:10)
+    at handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:124:38)
+    at Layer.handle [as handle_request] (C:\project\discharge-ai-agent\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\project\discharge-ai-agent\backend\node_modules\express\lib\router\route.js:149:13)
+    at done (C:\project\discharge-ai-agent\backend\node_modules\multer\lib\make-middleware.js:59:7)
+    at indicateDone (C:\project\discharge-ai-agent\backend\node_modules\multer\lib\make-middleware.js:63:68)
+    at Multipart.<anonymous> (C:\project\discharge-ai-agent\backend\node_modules\multer\lib\make-middleware.js:187:7)
+    at Multipart.emit (node:events:508:28)
+---
+
+[2026-01-08T09:37:36.938Z] ERROR: [GoogleGenerativeAI Error]: First content should be with role 'user', got model
+STACK: Error: [GoogleGenerativeAI Error]: First content should be with role 'user', got model
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:287:29
+    at withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:20)
+    at generateResponse (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:181:10)
+    at handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:124:38)
+    at Layer.handle [as handle_request] (C:\project\discharge-ai-agent\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\project\discharge-ai-agent\backend\node_modules\express\lib\router\route.js:149:13)
+    at done (C:\project\discharge-ai-agent\backend\node_modules\multer\lib\make-middleware.js:59:7)
+    at indicateDone (C:\project\discharge-ai-agent\backend\node_modules\multer\lib\make-middleware.js:63:68)
+    at Multipart.<anonymous> (C:\project\discharge-ai-agent\backend\node_modules\multer\lib\make-middleware.js:187:7)
+    at Multipart.emit (node:events:508:28)
+---
+
+[2026-01-08T09:40:34.566Z] ERROR: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+STACK: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:294:29
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:14)
+    at async handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:124:32)
+---
+
+[2026-01-08T09:43:17.592Z] ERROR: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+STACK: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:294:29
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:14)
+    at async handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:124:32)
+---
+
+[2026-01-08T09:54:11.271Z] ERROR: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+STACK: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:294:29
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:14)
+    at async handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:124:32)
+---
+
+[2026-01-08T10:06:11.998Z] ERROR: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+STACK: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:294:29
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:14)
+    at async handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:124:32)
+---
+
+[2026-01-08T10:11:44.264Z] ERROR: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+STACK: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent: [404 Not Found] models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+    at file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:294:29
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async withRetry (file:///C:/project/discharge-ai-agent/backend/services/geminiClient.js:78:14)
+    at async handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:153:28)
+---
+
+[2026-01-10T17:33:18.819Z] ERROR: plan.map is not a function
+STACK: TypeError: plan.map is not a function
+    at AgentCore.run (file:///C:/project/discharge-ai-agent/backend/services/AgentCore.js:41:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async handleQuery (file:///C:/project/discharge-ai-agent/backend/controllers/chatController.js:122:24)
+---

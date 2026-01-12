@@ -1,0 +1,15 @@
+{
+  "job_1768054793769": {
+    "id": "job_1768054793769",
+    "goal": "Write a short blog post about AI Safety, then summarize it for Twitter.",
+    "subtasks": [
+      {
+        "description": "Write a short blog post about AI Safety, then summarize it for Twitter.",
+        "status": "pending"
+      }
+    ],
+    "status": "active",
+    "created": "2026-01-10T14:19:53.769Z",
+    "currentTaskIndex": 0
+  }
+}

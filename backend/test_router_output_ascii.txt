@@ -1,0 +1,35 @@
+???? Starting Agent Brain Integration Test...
+
+???? [AgentBrain] starting execution loop...
+[Memory] Retrieved 0 facts for query
+[AgentBrain] Analyzing intent...
+[AgentBrain] Designing strategy...
+[AgentBrain] Delegating execution to ToolRouter...
+
+???? [ToolRouter] Starting execution of 1 steps...
+
+[ToolRouter] Step 1: chat
+???? Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-1.5-flash
+???? [PART 0.0]: Can you summarize my discharge instructions?
+--------------------------------------------------
+???? Attempting generation with model: gemini-flash-latest
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-flash-latest
+???? [PART 0.0]: Can you summarize my discharge instructions?
+--------------------------------------------------
+[SafetyGate] Verifying output safety...
+???? [AgentBrain] Execution complete.
+
+
+??? TEST RESULT:
+-----------------------------------
+Intended Goal: understand
+Document Type: unknown
+Plan Executed: chat
+Final Content Snippet: I cannot directly summarize your discharge instructions because **I am an AI and do not have access 
+Completion Rate: 100%
+Safety Checks: Passed
+Disclaimers Included: 3
+-----------------------------------

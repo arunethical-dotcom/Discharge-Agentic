@@ -1,0 +1,6 @@
+✅ @google/generative-ai OK
+✅ express OK
+✅ multer OK
+✅ pdf-parse OK
+✅ tesseract.js OK
+✅ dotenv OK

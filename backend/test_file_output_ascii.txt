@@ -1,0 +1,41 @@
+???? Starting Agent Brain File Test...
+
+???? [AgentBrain] starting execution loop...
+[Memory] Retrieved 0 facts for query
+[AgentBrain] Analyzing intent...
+[AgentBrain] Designing strategy...
+
+?????? [AgentBrain] Step 1: pdfParser
+[Tools:PDF] Starting extraction...
+Extracting text from PDF...
+[SafetyGate] Verifying output safety...
+
+?????? [AgentBrain] Step 2: chat
+[Tools:Chat] Input: "Summarize this discharge paper...."
+???? Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-1.5-flash
+???? [PART 0.0]: Summarize this discharge paper.
+--------------------------------------------------
+???? Attempting generation with model: gemini-flash-latest
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-flash-latest
+???? [PART 0.0]: Summarize this discharge paper.
+--------------------------------------------------
+[Tools:Chat] Output received (282 chars).
+[SafetyGate] Verifying output safety...
+[Memory] Remembering: "Analyzed discharge for underst..."
+[Memory] Adding persistent fact: "Analyzed discharge for underst..."
+???? [AgentBrain] Execution complete.
+
+
+??? TEST RESULT:
+-----------------------------------
+Intended Goal: understand
+Document Type: discharge
+Plan Executed: pdfParser -> chat
+Final Content Snippet: I would be happy to summarize that for you!
+
+Please paste the text of the discharge paper here, and 
+Completion Rate: 100%
+-----------------------------------

@@ -1,0 +1,553 @@
+﻿=== TESTING AI PIPELINE SAFEGUARDS ===
+
+--- TEST 1: Empty Text ---
+
+≡ƒÜÇ [AgentCore:Input] Session: default-session | Mode: chat
+≡ƒô¥ [AgentCore:Input] Msg: ""
+[Planner] Generating plan for goal: "..."
+node : [Planner] 
+Error generating 
+plan: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-flash 
+is not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+At line:1 char:1
++ node 
+pipeline-test.js > pi
+peline_final_out.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: ([Planne   
+ r] Error...porte    
+d methods.:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+≡ƒôï [AgentCore:Plan] Strategy: chat
+
+ΓÜÖ∩╕Å [AgentCore:Step] Executing 1/1: chat
+[Memory] Retrieved 0 facts for query
+≡ƒôí [AgentCore:Step] Sending prompt to chat (134 chars)
+[Tools:Chat] Input: "Please provide an overview of your medical documen..."
+ΓÜá∩╕Å [AgentCore:Saf
+eguard] Detected 
+empty prompt. 
+Applying fallback.
+≡ƒÜÇ Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-1.5-flash
+≡ƒÆ¼ [PART 0.0]: Please provide an overview of your medical document processing capabilities and ask the user how you can help them specifically today.
+--------------------------------------------------
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model 
+gemini-1.5-flash: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-flash 
+is not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+ΓÅ¡∩╕Å Model 
+gemini-1.5-flash 
+failed or 
+unavailable. Trying 
+next fallback...
+≡ƒÜÇ Attempting generation with model: gemini-1.5-flash-8b
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-1.5-flash-8b
+≡ƒÆ¼ [PART 0.0]: Please provide an overview of your medical document processing capabilities and ask the user how you can help them specifically today.
+--------------------------------------------------
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model 
+gemini-1.5-flash-8b: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh-8b:generateContent
+: [404 Not Found] mod
+els/gemini-1.5-flash-
+8b is not found for 
+API version v1beta, 
+or is not supported 
+for generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+ΓÅ¡∩╕Å Model 
+gemini-1.5-flash-8b 
+failed or 
+unavailable. Trying 
+next fallback...
+≡ƒÜÇ Attempting generation with model: gemini-1.5-pro
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-1.5-pro
+≡ƒÆ¼ [PART 0.0]: Please provide an overview of your medical document processing capabilities and ask the user how you can help them specifically today.
+--------------------------------------------------
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model 
+gemini-1.5-pro: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-pro
+:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-pro is 
+not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+ΓÅ¡∩╕Å Model 
+gemini-1.5-pro 
+failed or 
+unavailable. Trying 
+next fallback...
+≡ƒÜÇ Attempting generation with model: gemini-2.0-flash-exp
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-2.0-flash-exp
+≡ƒÆ¼ [PART 0.0]: Please provide an overview of your medical document processing capabilities and ask the user how you can help them specifically today.
+--------------------------------------------------
+ΓÜá∩╕Å Retryable 
+error on 
+gemini-2.0-flash-exp 
+(status 429). 
+Retrying in 
+1000ms... (1/3)
+ΓÜá∩╕Å Retryable 
+error on 
+gemini-2.0-flash-exp 
+(status 429). 
+Retrying in 
+2000ms... (2/3)
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model gem
+ini-2.0-flash-exp: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-2.0-fla
+sh-exp:generateConten
+t: [429 Too Many 
+Requests] You 
+exceeded your 
+current quota, 
+please check your 
+plan and billing 
+details. For more 
+information on this 
+error, head to: https
+://ai.google.dev/gemi
+ni-api/docs/rate-limi
+ts. To monitor your 
+current usage, head 
+to: https://ai.dev/ra
+te-limit. 
+* Quota exceeded for 
+metric: generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_requests, 
+limit: 0, model: 
+gemini-2.0-flash-exp
+* Quota exceeded for 
+metric: generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_requests, 
+limit: 0, model: 
+gemini-2.0-flash-exp
+* Quota exceeded for 
+metric: generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_input_token_cou
+nt, limit: 0, model: 
+gemini-2.0-flash-exp
+Please retry in 
+56.453865659s. [{"@ty
+pe":"type.googleapis.
+com/google.rpc.Help",
+"links":[{"descriptio
+n":"Learn more about 
+Gemini API quotas","u
+rl":"https://ai.googl
+e.dev/gemini-api/docs
+/rate-limits"}]},{"@t
+ype":"type.googleapis
+.com/google.rpc.Quota
+Failure","violations"
+:[{"quotaMetric":"gen
+erativelanguage.googl
+eapis.com/generate_co
+ntent_free_tier_reque
+sts","quotaId":"Gener
+ateRequestsPerDayPerP
+rojectPerModel-FreeTi
+er","quotaDimensions"
+:{"location":"global"
+,"model":"gemini-2.0-
+flash-exp"}},{"quotaM
+etric":"generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_requests","quot
+aId":"GenerateRequest
+sPerMinutePerProjectP
+erModel-FreeTier","qu
+otaDimensions":{"loca
+tion":"global","model
+":"gemini-2.0-flash-e
+xp"}},{"quotaMetric":
+"generativelanguage.g
+oogleapis.com/generat
+e_content_free_tier_i
+nput_token_count","qu
+otaId":"GenerateConte
+ntInputTokensPerModel
+PerMinute-FreeTier","
+quotaDimensions":{"lo
+cation":"global","mod
+el":"gemini-2.0-flash
+-exp"}}]},{"@type":"t
+ype.googleapis.com/go
+ogle.rpc.RetryInfo","
+retryDelay":"56s"}]
+ΓÅ¡∩╕Å Model 
+gemini-2.0-flash-exp 
+failed or 
+unavailable. Trying 
+next fallback...
+[Tools:Chat] Error: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-2.0-fla
+sh-exp:generateConten
+t: [429 Too Many 
+Requests] You 
+exceeded your 
+current quota, 
+please check your 
+plan and billing 
+details. For more 
+information on this 
+error, head to: https
+://ai.google.dev/gemi
+ni-api/docs/rate-limi
+ts. To monitor your 
+current usage, head 
+to: https://ai.dev/ra
+te-limit. 
+* Quota exceeded for 
+metric: generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_requests, 
+limit: 0, model: 
+gemini-2.0-flash-exp
+* Quota exceeded for 
+metric: generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_requests, 
+limit: 0, model: 
+gemini-2.0-flash-exp
+* Quota exceeded for 
+metric: generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_input_token_cou
+nt, limit: 0, model: 
+gemini-2.0-flash-exp
+Please retry in 
+56.453865659s. [{"@ty
+pe":"type.googleapis.
+com/google.rpc.Help",
+"links":[{"descriptio
+n":"Learn more about 
+Gemini API quotas","u
+rl":"https://ai.googl
+e.dev/gemini-api/docs
+/rate-limits"}]},{"@t
+ype":"type.googleapis
+.com/google.rpc.Quota
+Failure","violations"
+:[{"quotaMetric":"gen
+erativelanguage.googl
+eapis.com/generate_co
+ntent_free_tier_reque
+sts","quotaId":"Gener
+ateRequestsPerDayPerP
+rojectPerModel-FreeTi
+er","quotaDimensions"
+:{"location":"global"
+,"model":"gemini-2.0-
+flash-exp"}},{"quotaM
+etric":"generativelan
+guage.googleapis.com/
+generate_content_free
+_tier_requests","quot
+aId":"GenerateRequest
+sPerMinutePerProjectP
+erModel-FreeTier","qu
+otaDimensions":{"loca
+tion":"global","model
+":"gemini-2.0-flash-e
+xp"}},{"quotaMetric":
+"generativelanguage.g
+oogleapis.com/generat
+e_content_free_tier_i
+nput_token_count","qu
+otaId":"GenerateConte
+ntInputTokensPerModel
+PerMinute-FreeTier","
+quotaDimensions":{"lo
+cation":"global","mod
+el":"gemini-2.0-flash
+-exp"}}]},{"@type":"t
+ype.googleapis.com/go
+ogle.rpc.RetryInfo","
+retryDelay":"56s"}]
+[Reflection] Analyzing output for tool: chat
+[Reflection] Error: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-flash 
+is not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+Γ£à [AgentCore:Reflection] Step passed.
+Result: I encountered an error while processing your chat: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash-exp
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash-exp
+Please retry in 56.453865659s. [{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.0-flash-exp"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.0-flash-exp"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count","quotaId":"GenerateContentInputTokensPerModelPerMinute-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.0-flash-exp"}}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"56s"}]
+
+--- TEST 2: Memory Command ---
+
+≡ƒÜÇ [AgentCore:Input] Session: default-session | Mode: chat
+≡ƒô¥ [AgentCore:Input] Msg: "Remember: My cat is named Luna."
+[Planner] Generating plan for goal: "Remember: My cat is named Luna...."
+≡ƒôï [AgentCore:Plan] Strategy: chat
+[Planner] Error 
+generating plan: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-flash 
+is not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+
+ΓÜÖ∩╕Å [AgentCore:Step] Executing 1/1: chat
+[Memory] Retrieved 0 facts for query
+[RAG] Retrieved 1 relevant chunks for query: "Remember: My cat is named Luna..."
+≡ƒôí [AgentCore:Step] Sending prompt to chat (226 chars)
+[Tools:Chat] Input: "[DOCUMENT CONTEXT]
+Patient John Doe was prescribed..."
+≡ƒÜÇ Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-1.5-flash
+≡ƒÆ¼ [PART 0.0]: [DOCUMENT CONTEXT]
+Patient John Doe was prescribed Amoxicillin 500mg three times a day for a respiratory infection. Patient should return if they experience difficulty breathing.
+
+[USER REQUEST]
+Remem...
+--------------------------------------------------
+≡ƒÜÇ Attempting generation with model: gemini-1.5-flash-8b
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model 
+gemini-1.5-flash: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-flash 
+is not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-1.5-flash-8b
+≡ƒÆ¼ [PART 0.0]: [DOCUMENT CONTEXT]
+Patient John Doe was prescribed Amoxicillin 500mg three times a day for a respiratory infection. Patient should return if they experience difficulty breathing.
+
+[USER REQUEST]
+Remem...
+--------------------------------------------------
+ΓÅ¡∩╕Å Model 
+gemini-1.5-flash 
+failed or 
+unavailable. Trying 
+next fallback...
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model 
+gemini-1.5-flash-8b: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-fla
+sh-8b:generateContent
+: [404 Not Found] mod
+els/gemini-1.5-flash-
+8b is not found for 
+API version v1beta, 
+or is not supported 
+for generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+ΓÅ¡∩╕Å Model 
+gemini-1.5-flash-8b 
+failed or 
+unavailable. Trying 
+next fallback...
+≡ƒÜÇ Attempting generation with model: gemini-1.5-pro
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-1.5-pro
+≡ƒÆ¼ [PART 0.0]: [DOCUMENT CONTEXT]
+Patient John Doe was prescribed Amoxicillin 500mg three times a day for a respiratory infection. Patient should return if they experience difficulty breathing.
+
+[USER REQUEST]
+Remem...
+--------------------------------------------------
+Γ¥î Non-retryable 
+error or exhausted 
+retries for model 
+gemini-1.5-pro: 
+[GoogleGenerativeAI 
+Error]: Error 
+fetching from https:/
+/generativelanguage.g
+oogleapis.com/v1beta/
+models/gemini-1.5-pro
+:generateContent: 
+[404 Not Found] model
+s/gemini-1.5-pro is 
+not found for API 
+version v1beta, or 
+is not supported for 
+generateContent. 
+Call ListModels to 
+see the list of 
+available models and 
+their supported 
+methods.
+ΓÅ¡∩╕Å Model 
+gemini-1.5-pro 
+failed or 
+unavailable. Trying 
+next fallback...
+≡ƒÜÇ Attempting generation with model: gemini-2.0-flash-exp
+--------------------------------------------------
+≡ƒôí [LLM CALL] Model: gemini-2.0-flash-exp
+≡ƒÆ¼ [PART 0.0]: [DOCUMENT CONTEXT]
+Patient John Doe was prescribed Amoxicillin 500mg three times a day for a respiratory infection. Patient should return if they experience difficulty breathing.
+
+[USER REQUEST]
+Remem...
+--------------------------------------------------
+ΓÜá∩╕Å Retryable 
+error on 
+gemini-2.0-flash-exp 
+(status 429). 
+Retrying in 
+1000ms... (1/3)
+ΓÜá∩╕Å Retryable 
+error on 
+gemini-2.0-flash-exp 
+(status 429). 
+Retrying in 
+2000ms... (2/3)

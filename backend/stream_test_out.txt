@@ -1,0 +1,6 @@
+Verifying Ollama...
+Testing callLLM with streaming accumulation...
+--- FINAL RESPONSE ---
+The stream is working.
+----------------------
+✅ PASS: Stream accumulated correctly.

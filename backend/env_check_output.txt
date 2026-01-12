@@ -1,0 +1,5 @@
+CWD: C:\project\discharge-ai-agent\backend
+HTTP_PROXY: undefined
+HTTPS_PROXY: undefined
+NO_PROXY: undefined
+llm_mode: undefined

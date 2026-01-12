@@ -1,0 +1,6 @@
+﻿≡ƒÜÇ Server running on http://localhost:5000
+≡ƒôï API endpoints:
+   - POST /api/query (unified: file + message)
+   - POST /api/chat (text-only)
+   - POST /api/upload (legacy: file only)
+   - POST /api/simplify-discharge (legacy)

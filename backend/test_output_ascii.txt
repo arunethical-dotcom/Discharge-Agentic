@@ -1,0 +1,34 @@
+???? Starting Agent Brain Integration Test...
+
+???? [AgentBrain] starting execution loop...
+[Memory] Retrieved 0 facts for query
+[AgentBrain] Analyzing intent...
+[AgentBrain] Designing strategy...
+
+?????? [AgentBrain] Step 1: chat
+[Tools:Chat] Input: "Can you summarize my discharge instructions?..."
+???? Attempting generation with model: gemini-1.5-flash
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-1.5-flash
+???? [PART 0.0]: Can you summarize my discharge instructions?
+--------------------------------------------------
+???? Attempting generation with model: gemini-flash-latest
+--------------------------------------------------
+???? [LLM CALL] Model: gemini-flash-latest
+???? [PART 0.0]: Can you summarize my discharge instructions?
+--------------------------------------------------
+[Tools:Chat] Output received (1691 chars).
+[SafetyGate] Verifying output safety...
+???? [AgentBrain] Execution complete.
+
+
+??? TEST RESULT:
+-----------------------------------
+Intended Goal: understand
+Document Type: unknown
+Plan Executed: chat
+Final Content Snippet: This is a really important question! However, **I am an AI and cannot access your personal medical r
+Completion Rate: 100%
+Safety Checks: Passed
+Disclaimers Included: 3
+-----------------------------------
